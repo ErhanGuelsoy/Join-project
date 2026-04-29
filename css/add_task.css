@@ -1,0 +1,2120 @@
+.body-add-task {
+    max-height: 1080px;
+    max-width: 1920px;
+    margin: 0;
+}
+
+h3 {
+    font-size: 61px;
+}
+
+/* Hier habe ich die Klasse unbenannt damit die Überschrift richtig im Add Task dargestellt wird und deine Template function nicht in board stört*/
+.add-task-box-headline-container {
+    display: flex;
+    gap: 1px;
+    font-weight: 700;
+    font-size: 61px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: #000000;
+}
+
+.display-none {
+    display: none;
+}
+
+.blue-gray-background {
+    background-color: rgba(42, 54, 71, 1);
+}
+
+.main-container-for-two-inputfield-container {
+    padding-left: 328px;
+    display: flex;
+    flex-direction: column;
+    max-width: 1540px;
+    width: 100%;
+    gap: 24px;
+    padding-top: 150px;
+    max-height: 1080px;
+    min-height: 832px;
+    padding-bottom: 30px;
+}
+
+.container-both-sides {
+    display: flex;
+    gap: 24px;
+    border-width: 1px;
+}
+
+.line-middle-of-both-container {
+    width: 1px;
+    height: 424.0000000000004px;
+    top: 327px;
+    left: 816.25px;
+    border-width: 1px;
+    background-color: #D1D1D1;
+
+}
+
+.inputfield-box-left-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 440px;
+    height: 400px;
+    left: 328px;
+    gap: 24px;
+
+}
+
+.inputfield-box-right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 440px;
+    height: 400px;
+    top: 327px;
+    left: 864.25px;
+}
+
+.text-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    position: relative;
+}
+
+.text-title-mark:after {
+    content: "*";
+    color: red;
+}
+
+.text-priority {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+
+.priority-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.main-box-inputfield {
+    display: flex;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.title-inputfield-enter-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0;
+    color: #333;
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid #D1D1D1;
+    background: #fff;
+    padding-top: 12px;
+    padding-right: 21px;
+    padding-bottom: 12px;
+    padding-left: 21px;
+    cursor: pointer;
+}
+
+.title-inputfield-enter-title:focus {
+    border-color: #29ABE2;
+    outline: none;
+}
+
+.arrow-container-main-red {
+    width: 136px;
+}
+
+.arrow-container-main-green {
+    width: 136px;
+}
+
+.arrow-container-main-orange {
+    width: 136px;
+}
+
+
+
+.arrow-container-red {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    width: 136px;
+    height: 56px;
+    gap: 8px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 10px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+    cursor: pointer;
+}
+
+
+h4 {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+
+}
+
+h6 {
+    font-weight: 400;
+    padding-top: 8px;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: white;
+}
+
+.arrow-red {
+    position: relative;
+    width: 20px;
+    height: 14.51px;
+    color: #FF3D00;
+    margin-left: 5px;
+}
+
+.active-red .arrow-red {
+    filter: brightness(0) invert(1);
+}
+
+.arrow-green {
+    position: relative;
+    width: 20px;
+    height: 14.51px;
+    color: #7AE229;
+    margin-left: 5px;
+    margin-top: 3px;
+}
+
+/* Overlay-Hintergrund */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* grauer Hintergrund mit Opazität */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+/* Sichtbares Overlay */
+#overlay.overlay-visible {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+/* Inhalt-Box (Modal) */
+#content-add-task-overlay {
+    padding: 0px;
+    border-radius: 8px;
+    min-width: 300px;
+}
+
+/* Wenn sichtbar, hereinsliden */
+.overlay-visible {
+    transform: translateX(0);
+}
+
+.content-add-task-overlay {
+    display: none;
+}
+
+.arrow-container-green {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    width: 136px;
+    height: 56px;
+    gap: 8px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 10px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+}
+
+
+.text-inputfield-urgent::placeholder {
+    color: #000000;
+}
+
+.text-inputfield-medium {
+    color: black;
+    width: 136px;
+    height: 56px;
+    gap: 8px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 10px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.text-inputfield-medium::placeholder {
+    color: #FFFFFF;
+}
+
+.text-inputfield-low {
+    width: 136px;
+    height: 56px;
+    gap: 8px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 10px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    cursor: pointer;
+
+}
+
+.text-inputfield-low::placeholder {
+    color: #000000;
+}
+
+.description-main-box {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 168px;
+    gap: 8px;
+    top: 112px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+
+.inputfield-description {
+    width: 100%;
+    height: 120px;
+    border-width: 1px;
+    gap: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    padding-top: 18px;
+    padding-right: 16px;
+    padding-bottom: 18px;
+    padding-left: 16px;
+    border: 1px solid #D1D1D1;
+    color: #333;
+    cursor: pointer;
+}
+
+.inputfield-description::placeholder {
+    color: #7e7e7e;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+}
+
+.inputfield-description:focus {
+    border-color: #29ABE2;
+    outline: none;
+}
+
+.description-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    font-size: 20px;
+
+}
+
+
+.description-text::placeholder {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+
+}
+
+.inputfield-due-date-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 96px;
+    gap: 8px;
+    margin-top: 15px;
+    position: relative;
+}
+
+.due-date-mark:after {
+    content: "*";
+    color: red;
+}
+
+.due-date-text-field {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: #333;
+    width: 100%;
+    height: 48px;
+    border-width: 1px;
+    justify-content: space-between;
+    border-radius: 10px;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    border: 1px solid #D1D1D1;
+    cursor: pointer;
+    display: block;
+    position: relative;
+    z-index: 0;
+}
+
+.due-date-text-field:focus {
+    border-color: #29ABE2;
+    outline: none;
+}
+
+
+.assigned-inputfield-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    top: 16px;
+    margin-bottom: 6px;
+    width: 440px;
+    height: 35px;
+    color: #2A3647;
+    position: relative;
+}
+
+
+.task-inputfield-box {
+    display: flex;
+    flex-direction: column;
+    top: 12px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    width: 440px;
+    height: 80px;
+    color: #2A3647;
+
+}
+
+.subtask-inputfield-box {
+    display: flex;
+    flex-direction: column;
+    height: 80px;
+    color: #2A3647;
+    top: 12px;
+    margin-top: 0px;
+}
+
+.inputfield-text-assign {
+    width: 440px;
+    height: 48px;
+    border: none;
+    border-bottom: 1.9px solid #D1D1D1;
+    border-right: 1.5px solid #D1D1D1;
+    border-radius: 10px;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 400;
+    box-sizing: border-box;
+    background: #fff;
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.inputfield-text-assign:focus {
+    outline: none;
+    border: none;
+    border-bottom: 1.9px solid #29ABE2;
+    border-right: 1.5px solid #29ABE2;
+}
+
+.inputfield-text-assign:hover {
+    border-bottom: 2.5px solid #b1b0b0;
+    border-right: 2px solid #b1b0b0;
+}
+
+.inputfield-text-assign::placeholder {
+    color: #000000;
+}
+
+.inputfield-category-assign {
+    width: 440px;
+    border-width: 1px;
+    justify-content: space-between;
+    border-radius: 10px;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 400;
+    border: none;
+    position: relative;
+    z-index: 7;
+    border-bottom: 1.9px solid #D1D1D1;
+    border-right: 1.5px solid #D1D1D1;
+}
+
+.inputfield-category-assign:focus {
+    outline: none;
+    border: none;
+    border-bottom: 1.9px solid #29ABE2;
+    border-right: 1.5px solid #29ABE2;
+}
+
+.inputfield-category-assign:hover {
+    border-bottom: 2.5px solid #b1b0b0;
+    border-right: 2px solid #b1b0b0;
+}
+
+
+.inputfield-category-assign::placeholder {
+    color: #000000;
+}
+
+.category-mark:after {
+    content: "*";
+    color: red;
+}
+
+.category-mark {
+    padding-bottom: 6px;
+    margin-top: 8px;
+}
+
+.three-circle-todo {
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.margin-bottom-negative {
+    margin-bottom: -25px;
+}
+
+.three-circle-await {
+    width: 220px;
+    height: 32px;
+    justify-content: space-between;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 32px;
+
+}
+
+.three-circle-container-add-task-html {
+    display: flex;
+    align-items: center;
+    width: 210px;
+    gap: 8px;
+    margin-top: 5px;
+    position: absolute;
+}
+
+.text-align-contacts-counter {
+    margin-top: 18px;
+}
+
+.single-circle-first {
+    width: 32px;
+    height: 32px;
+    gap: 10px;
+    border-radius: 45px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    background-color: blueviolet;
+
+}
+
+
+.single-circle-second {
+    width: 32px;
+    height: 32px;
+    gap: 10px;
+    border-radius: 45px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    background-color: deeppink;
+}
+
+.single-circle-third {
+    width: 32px;
+    height: 32px;
+    gap: 10px;
+    border-radius: 45px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    background-color: orange;
+
+}
+
+.circle-initials-in-dropdown {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #29abe2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.initials-in-dropdown {
+    font-weight: 400;
+    padding-top: 2px;
+    font-size: 12px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: white;
+}
+
+.contact-name-dropdown {
+    display: flex;
+    align-items: center;
+}
+
+.inputfield-subtask-assign {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 70px;
+    /* Platz für die Icons rechts */
+    height: 48px;
+    width: 440px;
+    border-width: 1px;
+    border-radius: 10px;
+    padding-top: 12px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    font-size: 20px;
+    font-weight: 400;
+    margin-top: 5px;
+    border: 1px solid #D1D1D1;
+    cursor: pointer;
+}
+
+.inputfield-subtask-assign:focus {
+    outline: none;
+    border-bottom: 1px solid #29ABE2;
+    border-right: 1px solid #29ABE2;
+}
+
+.subtask-inputfield-container {
+    position: relative;
+    top: 8px;
+    padding-top: 15px;
+}
+
+.field-required {
+    display: flex;
+    width: 230px;
+    height: 27px;
+}
+
+.field-required:before {
+    content: "*";
+    color: red;
+}
+
+.clear-create-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    gap: 16px;
+    padding-top: 90px;
+    max-width: 990px;
+}
+
+.clear-field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 110px;
+    height: 56px;
+    border-width: 1px;
+    gap: 4px;
+    border-radius: 10px;
+    padding: 16px;
+    color: #2A3647;
+    border: solid 1px #2A3647;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    z-index: 6;
+    background-color: white;
+}
+
+.clear-text {
+    width: 50px;
+    height: 24px;
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: #2A3647;
+}
+
+.create-field {
+    width: 183px;
+    height: 56px;
+    gap: 4px;
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #2A3647;
+    cursor: pointer;
+}
+
+.text-create-field {
+    width: 123px;
+    height: 24px;
+    font-family: Inter;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.clear-text {
+    color: #2A3647;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    margin-right: 8px;
+    z-index: 6;
+}
+
+.close-button {
+    width: 16px;
+    height: 16px;
+    transition: filter 0.2s ease;
+}
+
+.clear-field:hover {
+    border-color: #1a9fff;
+    transform: translate(-1px, -1px);
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.clear-field:hover .clear-text {
+    color: #1a9fff;
+}
+
+.clear-field:hover .close-button {
+    filter: brightness(0) saturate(100%) invert(57%) sepia(87%) saturate(422%) hue-rotate(177deg) brightness(101%) contrast(96%);
+}
+
+/* ---------- Create Task Button ---------- */
+.create-field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2A3647;
+    /* Standard-Hintergrund */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    margin-right: 60px;
+    z-index: 6;
+}
+
+.text-create-field {
+    color: white;
+    /* Immer weiß */
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.check-button {
+    width: 22px;
+    height: 22px;
+    transition: filter 0.2s ease;
+}
+
+.create-field:hover {
+    background-color: #1a9fff;
+    border-color: #1a9fff;
+}
+
+.create-field:hover .text-create-field {
+    color: white;
+    /* Bleibt weiß */
+}
+
+/* Icons */
+
+.double-arrowup-box-up {
+    position: relative;
+    top: 315px;
+    width: 20px;
+    height: 14.51px;
+    color: #FF3D00;
+
+}
+
+.double-arrowup-box-down {
+    width: 20px;
+    height: 14.51px;
+    color: #7AE229;
+}
+
+
+.calendar-clock {
+    position: relative;
+    width: 18px;
+    height: 20px;
+    top: 14px;
+    left: 400px;
+    top: 72px;
+    cursor: pointer;
+    color: #2A3647;
+}
+
+.add-icon-container {
+    position: absolute;
+    right: 15px;
+    top: 30px;
+    transform: translateY(-50%);
+    height: 24px;
+    width: 24px;
+    color: #2A3647;
+    cursor: pointer;
+    z-index: 2;
+    background: #fff;
+}
+
+.assigned-arrow-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    left: 400px;
+    top: 9px;
+    cursor: pointer;
+
+}
+
+.assigned-arrow-icon-down {
+    position: relative;
+    z-index: 8;
+    width: 24px;
+    height: 24px;
+    left: 400px;
+    bottom: 38px;
+    cursor: pointer;
+}
+
+.close-button {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    color: #2A3647;
+    border-width: 2px;
+}
+
+/*contact assigned to*/
+
+.assign-container {
+    width: 300px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Kein Abstand zwischen Elementen */
+}
+
+.assigned-arrow-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    margin-top: 4px;
+    align-self: flex-start;
+    position: relative;
+    z-index: 11;
+}
+
+/* Kontaktliste direkt anschließen, ohne Abstand */
+.contacts-dropdown {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    max-height: 230px;
+    overflow-y: auto;
+    z-index: 9;
+    position: absolute;
+    top: 0px;
+    margin-top: 12px;
+    top: 420px;
+    width: 440px;
+}
+
+/* versteckt */
+.hidden {
+    transform: scaleY(0);
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: none;
+    box-shadow: none;
+}
+
+/* Einzelner Kontakt */
+.contact-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.contact-option:hover {
+    background-color: #e0e0e0;
+}
+
+.contact-option input[type="checkbox"] {
+    transform: scale(1.2);
+}
+
+/* Inhalt darunter */
+.some-content {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f0f0;
+}
+
+.arrow-container-red {
+    background-color: transparent;
+    /* or your original color */
+    color: black;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+
+}
+
+.arrow-container-red.active {
+    background-color: #FF3D00;
+    color: white;
+    box-shadow: none !important;
+    border: transparent;
+}
+
+.arrow-container-red.active .arrow-red {
+    color: white;
+}
+
+.arrow-container-red:hover {
+    box-shadow: 0 8px 7px 0 rgba(100, 100, 100, 0.65);
+}
+
+.arrow-container-medium {
+    background-color: transparent;
+    /* or your original color */
+    color: black;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.arrow-container-orange.active .medium-icon-class {
+    background-color: #FFA800;
+    color: white;
+    border: transparent;
+}
+
+.arrow-container-orange {
+    background-color: transparent;
+    /* or original color */
+    color: black;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    gap: 8px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    width: 136px;
+    height: 56px;
+    gap: 8px;
+    border-radius: 10px;
+    padding-top: 16px;
+    padding-right: 10px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+    cursor: pointer;
+}
+
+.medium-icon-class {
+    font-size: 25px;
+    font-weight: bold;
+    padding-bottom: 3px;
+    color: orange;
+}
+
+.arrow-container-orange:hover {
+    box-shadow: 0 8px 7px 0 rgba(100, 100, 100, 0.65);
+}
+
+.arrow-container-orange.active {
+    background-color: #FFA800;
+    color: white;
+    box-shadow: none;
+    border: transparent;
+}
+
+
+.arrow-container-green {
+    background-color: transparent;
+    /* or your original color */
+    color: black;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.arrow-container-green:hover {
+    box-shadow: 0 8px 7px 0 rgba(100, 100, 100, 0.65);
+}
+
+.arrow-container-green.active {
+    background-color: #7AE229;
+    color: white;
+    box-shadow: none;
+    border: transparent;
+}
+
+.arrow-container-green.active .arrow-green {
+    color: white;
+}
+
+.overlay-hidden {
+    display: none;
+}
+
+.task-inputfield-box {
+    position: relative;
+    display: inline-block;
+    width: 440px;
+    top: 16px;
+    margin-top: 33px;
+}
+
+.inputfield-category-assign {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    cursor: pointer;
+    height: 48px;
+}
+
+/* Dropdown-Styling .inputfield-subtask-assign:focus {
+    outline: none;
+    border-top: 1px solid #29ABE2;
+    border-right: 1px solid #29ABE2;
+} */
+.category-dropdown {
+    border-radius: 8px;
+    top: 566px;
+    width: 440px;
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 6;
+    overflow: hidden;
+    position: absolute;
+    /* Animation */
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+/* Sichtbar */
+.dropdown-open {
+    max-height: 200px;
+    /* genug für die Inhalte */
+    opacity: 1;
+}
+
+/* Einträge */
+.category-dropdown div {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.category-dropdown div:hover {
+    background-color: #f0f0f0;
+}
+
+.title-inputfield-enter-title.input-error {
+    border: 1px solid red;
+    box-shadow: 0 0 5px red;
+}
+
+.error-message-title {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    position: absolute;
+    bottom: -25px;
+
+}
+
+.due-date-text-field.input-error {
+    border: 1px solid red;
+    box-shadow: 0 0 5px red;
+}
+
+.error-message-date {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    position: absolute;
+    bottom: -25px;
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.subtask-list-element {
+    width: 98%;
+    margin-top: 5px;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.subtask-list-element-div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.pen-and-bin-container {
+    display: flex;
+    align-items: center;
+}
+
+.seperator-pen-bin {
+    min-height: 20px;
+    width: 1px;
+    background-color: gray;
+    margin-right: 3px;
+    margin-left: 3px;
+}
+
+.edit-subtask-inputfield {
+    width: 100%;
+    height: 30px;
+    padding-left: 15px;
+    border: none;
+    border-bottom: 2px solid #29ABE2;
+    background-color: #f2f2f2;
+    outline: none;
+    box-sizing: border-box;
+    margin: 0;
+    color: black;
+    font-size: 16px;
+}
+
+.check-edit-subtask-icon:hover {
+    cursor: pointer;
+    background: #e2e6ea;
+    border-radius: 50%;
+    transform: scale(1.04);
+}
+
+.bin-edit-subtask-icon:hover {
+    cursor: pointer;
+    background: #e2e6ea;
+    border-radius: 50%;
+    transform: scale(1.04);
+}
+
+.subtask-input-with-icons {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-container {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 22px;
+    background: none;
+}
+
+.input-icon-container-no-edit {
+    position: absolute;
+    right: 10px;
+    top: 53%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 22px;
+    background: none;
+    display: flex;
+}
+
+.pen-icon-before-edit:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
+
+.bin-icon-before-edit:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
+
+.subtask-input-icon-flexbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.error-please-fill-inputs {
+    color: red;
+    position: absolute;
+    bottom: -25px;
+    font-size: 14px;
+}
+
+.input-icon-container {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+}
+
+.subtask-icon-separator {
+    width: 1px;
+    height: 20px;
+    background: #D1D1D1;
+    cursor: pointer;
+}
+
+.subtask-icon-cross {
+    cursor: pointer;
+}
+
+.subtask-icon-cross:hover {
+    cursor: pointer;
+    padding: 1px;
+    background-color: rgba(88, 85, 85, 0.3);
+    border-radius: 50%;
+}
+
+.subtask-icon-check {
+    cursor: pointer;
+}
+
+.subtask-icon-check:hover {
+    cursor: pointer;
+    padding: 1px;
+    background-color: rgba(88, 85, 85, 0.3);
+    border-radius: 50%;
+}
+
+.task-added-to-board {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 50%;
+    z-index: 11;
+}
+
+.show-success {
+    animation: fly-up 0.1s ease-out forwards;
+}
+
+.added-task-icon {
+    width: 25px;
+    height: 29.55px;
+
+}
+
+.added-task-message {
+    height: 74px;
+    width: 326px;
+    background-color: #2A3647;
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    border-radius: 20px;
+    line-height: 120%;
+    letter-spacing: 0%;
+    border-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-success-text {
+    height: 24px;
+    width: 235px;
+}
+
+.subtask-added-tasks-container {
+    max-height: 90px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.border-red-add-task {
+    border: 1px solid red;
+}
+
+
+.flexbox-for-dropdown-contacts-add-task {
+    display: flex;
+}
+
+.inputfield-subtask-edit-div {
+    padding-left: 10px;
+}
+
+@keyframes fly-up {
+    0% {
+        bottom: -80px;
+    }
+
+    100% {
+        bottom: 50%;
+    }
+}
+
+@media (max-width: 1399px) {
+
+    .main-container-for-two-inputfield-container {
+        padding-left: 230px;
+    }
+}
+
+@media (max-width: 1199px) {
+
+    .inputfield-box-left-side {
+        width: 295px;
+    }
+
+    .clear-create-container {
+        width: 780px;
+    }
+
+    .create-field {
+        margin-right: 0px;
+    }
+
+    .three-circle-container {
+        width: 140px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .three-circle-container-add-task-html {
+        margin-top: 0px;
+    }
+
+    .create-field {
+        margin-right: 60px;
+    }
+
+    .subtask-inputfield-container {
+        padding-top: 10px;
+    }
+
+    .input-icon-container-no-edit {
+        right: 50px;
+    }
+
+    .category-dropdown {
+        position: absolute;
+        top: 890px;
+        width: 90vw;
+        border-radius: 8px;
+        background-color: white;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+    }
+
+    .category-dropdown div {
+        font-size: 16px;
+        top: 760px;
+    }
+
+        .contact-option {
+            font-size: 16px;
+        }
+
+        .contact-option:hover {
+            background-color: rgba(42, 54, 71, 1);
+            color: white;
+        }
+
+    .subtask-list-element-div {
+        width: 98.3%;
+        font-size: 16px;
+    }
+
+    .input-icon-container {
+        right: 10px;
+    }
+
+    #header-title-project-management-tool,
+    #help-icon-logo {
+        display: none;
+        scroll-behavior: smooth;
+    }
+
+    .clear-create-container {
+        z-index: auto;
+        height: 56px;
+        width: 100%;
+        display: flex;
+        gap: 16px;
+        overflow: visible;
+        padding-left: 24px;
+        padding-bottom: 120px;
+        padding-top: 127px;
+        max-width: 1300px;
+    }
+
+    .clear-field {
+        height: 56px;
+        width: 110px;
+    }
+
+    .create-field {
+        height: 56px;
+        width: 186px;
+    }
+
+    .check-button {
+        width: 24px;
+        height: 24px;
+        color: #FFFFFF;
+    }
+
+    #header-index-html {
+        z-index: 2;
+    }
+
+    .add-task-box-headline-container {
+        font-size: 47px;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    .main-container-for-two-inputfield-container {
+        display: flex;
+        width: 100%;
+        padding-left: 16px;
+        padding-top: 100px;
+        gap: 4px;
+        margin-bottom: 42px;
+        max-height: unset;
+    }
+
+    .container-both-sides {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        border-width: 1px;
+        margin-left: 0px;
+        padding-right: 16px;
+    }
+
+    .inputfield-box-left-side {
+        width: 100%;
+    }
+
+    .description-main-box {
+        width: 100%;
+    }
+
+    .inputfield-due-date-container {
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    .assigned-inputfield-box {
+        width: 100%;
+        z-index: 10;
+    }
+
+    .line-middle-of-both-container {
+        display: none;
+    }
+
+    .inputfield-box-right-side {
+        display: flex;
+        flex-direction: column;
+        margin-top: -75px;
+        gap: 24px;
+        width: 100%;
+        height: 400px;
+        top: 327px;
+        left: 864.25px;
+    }
+
+    .main-box-inputfield {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        width: 97%;
+    }
+
+    .arrow-container-main-red {
+        width: 100%;
+    }
+
+    .arrow-container-main-green {
+        width: 100%;
+    }
+
+    .arrow-container-red {
+        width: 100%;
+        height: 41px;
+        font-size: 16px;
+    }
+
+    .arrow-container-orange {
+        width: 100%;
+        height: 41px;
+        font-size: 16px;
+    }
+
+    .arrow-container-green {
+        width: 100%;
+        height: 41px;
+        font-size: 16px;
+    }
+
+    h4 {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 120%;
+        letter-spacing: 0%;
+    }
+
+    .field-required {
+        width: 230px;
+        height: 27px;
+        display: none;
+    }
+
+    .title-inputfield-enter-title {
+        width: 95vw;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .inputfield-description {
+        width: 95vw;
+        height: 104px;
+        font-size: 16px;
+    }
+§
+    .due-date-text-field {
+        width: 95vw;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .calendar-clock {
+        position: relative;
+        width: 18px;
+        height: 20px;
+        left: 92.8vw;
+        top: 68px;
+        cursor: pointer;
+        color: #2A3647;
+        transform: translateX(-50%);
+    }
+
+    .inputfield-text-assign {
+        padding: 8px;
+        width: 95vw;
+        font-size: 16px;
+        z-index: 10;
+    }
+
+    .assigned-arrow-icon {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        margin-top: 0px;
+        align-self: flex-start;
+        left: 91.9vw;
+        bottom: 50px;
+        z-index: 11;
+    }
+
+
+    .inputfield-category-assign {
+        width: 95vw;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .contacts-dropdown {
+        position: absolute;
+        width: 95vw;
+        top: 759px;
+    }
+
+    .assigned-arrow-icon-down {
+        left: 92.9vw;
+        transform: translateX(-50%);
+        bottom: 34px;
+    }
+
+    .inputfield-subtask-assign {
+        width: 95vw;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .add-icon-container {
+        left: 91.9vw;
+        transform: translateX(-50%);
+    }
+
+
+    .add-icon-container {
+        position: absolute;
+        right: 60px;
+        top: 24px;
+        transform: translateY(-50%);
+        height: 24px;
+        width: 24px;
+        color: #2A3647;
+        cursor: pointer;
+        z-index: 2;
+        background: #fff;
+    }
+
+    .dropdown-open {
+        max-height: 200px;
+        opacity: 1;
+        width: 95vw;
+    }
+
+    .field-required {
+        width: 230px;
+        height: 27px;
+    }
+
+    .field-required:before {
+        content: "*";
+        color: red;
+        display: none;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .subtask-list-element-div {
+        width: 96.0%;
+    }
+
+    .main-box-inputfield {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        width: 96%;
+    }
+
+    .input-icon-container {
+        right: 10px;
+    }
+
+
+    .title-inputfield-enter-title {
+        width: 92vw;
+    }
+
+    .inputfield-description {
+        width: 92vw;
+        font-size: 16px;
+    }
+
+    .inputfield-description::placeholder {
+        font-size: 16px;
+    }
+
+    .due-date-text-field {
+        width: 92vw;
+    }
+
+    .calendar-clock {
+        position: relative;
+        width: 18px;
+        height: 20px;
+        left: 89.0vw;
+        top: 68px;
+        cursor: pointer;
+        color: #2A3647;
+        transform: translateX(-50%);
+    }
+
+    .inputfield-text-assign {
+        padding: 8px;
+        width: 92vw;
+    }
+
+    .assigned-arrow-icon {
+        left: 87.8vw;
+    }
+
+    .inputfield-category-assign {
+        width: 92vw;
+    }
+
+    .assigned-arrow-icon-down {
+        left: 89.3vw;
+    }
+
+    .inputfield-subtask-assign {
+        width: 92vw;
+    }
+
+    .add-icon-container {
+        left: 89.3vw;
+        transform: translateX(-50%);
+        top: 12px;
+    }
+
+    .dropdown-open {
+        max-height: 200px;
+        opacity: 1;
+        width: 92vw;
+    }
+
+    .contacts-dropdown {
+        width: 92vw;
+        margin-top: 0px;
+    }
+
+    .clear-create-container {
+        left: 50%;
+    }
+}
+
+@media (max-width: 739px) {
+
+    .three-circle-container {
+        width: unset;
+    }
+
+    .three-circle-todo {
+        width: unset;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .subtask-list-element-div {
+        width: 94.5%;
+    }
+
+    .main-box-inputfield {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        width: 95%;
+    }
+
+    .input-icon-container {
+        right: 10px;
+    }
+
+    .title-inputfield-enter-title {
+        width: 90vw;
+    }
+
+    .inputfield-description {
+        width: 90vw;
+    }
+
+    .due-date-text-field {
+        width: 90vw;
+    }
+
+    .calendar-clock {
+        position: relative;
+        width: 18px;
+        height: 20px;
+        left: 86.0vw;
+        top: 68px;
+        cursor: pointer;
+        color: #2A3647;
+        transform: translateX(-50%);
+    }
+
+    .inputfield-text-assign {
+        padding: 8px;
+        width: 90vw;
+    }
+
+    .assigned-arrow-icon {
+        left: 84.4vw;
+    }
+
+    .inputfield-category-assign {
+        width: 90vw;
+    }
+
+    .assigned-arrow-icon-down {
+        left: 86.3vw;
+    }
+
+    .inputfield-subtask-assign {
+        width: 90vw;
+    }
+
+    .add-icon-container {
+        left: 86.1vw;
+        transform: translateX(-50%);
+    }
+
+    .dropdown-open {
+        max-height: 200px;
+        opacity: 1;
+        width: 90vw;
+    }
+
+    .contacts-dropdown {
+        width: 90vw;
+        margin-top: 0px;
+    }
+
+    .clear-create-container {
+        left: 40%;
+        bottom: 16%
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .clear-create-container {
+        left: 30%;
+    }
+
+    .subtask-input-with-icons {
+        width: 99%;
+    }
+
+    .subtask-list-element-div {
+        width: 93.5%;
+    }
+
+    .input-icon-container {
+        right: 10px;
+    }
+
+    .title-inputfield-enter-title {
+        width: 87vw;
+    }
+
+    .inputfield-description {
+        width: 87vw;
+    }
+
+    .due-date-text-field {
+        width: 87vw;
+    }
+
+    .calendar-clock {
+        position: relative;
+        width: 18px;
+        height: 20px;
+        left: 80.0vw;
+        top: 69px;
+        cursor: pointer;
+        color: #2A3647;
+        transform: translateX(-50%);
+    }
+
+    .main-box-inputfield {
+        display: flex;
+        justify-content: space-around;
+        gap: 16px;
+        width: 91%;
+    }
+
+    .inputfield-text-assign {
+        padding: 8px;
+        width: 87vw;
+    }
+
+    .assigned-arrow-icon {
+        left: 77.5vw;
+    }
+
+    .inputfield-category-assign {
+        width: 87vw;
+    }
+
+    .assigned-arrow-icon-down {
+        position: relative !important;
+        width: 24px !important;
+        height: 24px !important;
+        left: 80.5vw !important;
+        transform: translateX(-50%) !important;
+        bottom: 41px !important;
+        cursor: pointer !important;
+    }
+
+
+
+    .task-inputfield-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        height: 85px;
+        color: #2A3647;
+    }
+
+    .inputfield-subtask-assign {
+        width: 87vw;
+    }
+
+    .add-icon-container {
+        left: 80.5vw;
+        transform: translateX(-50%);
+    }
+
+    .dropdown-open {
+        max-height: 200px;
+        opacity: 1;
+        width: 87vw;
+    }
+
+    .contacts-dropdown {
+        width: 87vw;
+        margin-top: 0px;
+    }
+}
+
+@media (max-width: 450px) {
+    .input-icon-container-no-edit {
+        right: 30px;
+    }
+
+    .clear-create-container {
+        left: 20%;
+    }
+}
+
+.error-field-category {
+    font-size: 14px;
+    color: red;
+    position: absolute;
+    bottom: -25px;
+}
+
+@media (max-width: 400px) {
+    .input-icon-container {
+        right: 10px;
+    }
+
+    .input-icon-container-no-edit {
+        right: 25px;
+    }
+
+    .clear-create-container {
+        left: 15%;
+    }
+
+    .clear-field {
+        margin-left: auto;
+    }
+
+    .create-field {
+        margin-left: auto;
+        white-space: nowrap;
+        margin-right: 5px;
+    }
+}
+
+@media (max-width: 350px) {
+    .clear-field {
+        width: 42%;
+        font-size: 13px;
+    }
+
+    .error-field-category {
+        font-size: 14px;
+        color: red;
+        position: absolute;
+        bottom: -23px;
+    }
+
+    .create-field {
+        width: 64%;
+    }
+
+    .text-create-field {
+        display: flex;
+        font-size: 21px;
+        align-items: center;
+    }
+
+    .clear-text {
+        display: flex;
+        font-size: 21px;
+        align-items: center;
+    }
+}
+
+@media (max-width: 390px) {
+    .main-container-for-two-inputfield-container {
+        margin-bottom: 84px;
+    }
+
+    .create-field {
+        margin-right: 5px;
+    }
+}
+
+@media (max-width: 390px) {
+    .main-box-inputfield {
+        gap: 2px;
+    }
+
+    .main-box-inputfield h4 {
+        font-size: 13px;
+    }
+
+    .arrow-container-green {
+        gap: 0px;
+    }
+
+    .arrow-container-red {
+        gap: 0px;
+    }
+}

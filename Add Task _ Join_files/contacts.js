@@ -1,0 +1,198 @@
+let openedContactsSideCardOverlay = false;
+let openedAddNewContactOverlay = false;
+let openedEditContactsOverlay = false;
+let activeCard = null;
+const STORAGE_KEY = 'contactColors';
+let show = false;
+let resizeTimeout;
+
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(showContactsCardOverlayMobile, 10);
+});
+
+function openContactsSideCardOverlay(contactId) {
+    const contact = allContacts.find(c => c.id === contactId);
+    if (!contact) {
+        console.warn(`Kontakt mit ID ${contactId} nicht gefunden.`);
+        return;
+    }
+    const contactsRightSection = document.getElementById('contacts_right_section');
+    const existingOverlay = document.getElementById('contacts_side_overlay');
+    const dropdownEditDelete = document.getElementById('delete-edit-dropdown-contacts');
+    if (existingOverlay) {
+        existingOverlay.remove();
+        dropdownEditDelete.remove();
+    }
+    contactsRightSection.innerHTML += (getContactOverlay(contact));
+}
+
+function openContactsSideCardOverlayById(contactId) {
+    openContactsSideCardOverlay(contactId);
+    toggleContactCardColor(contactId);
+    requestAnimationFrame(flyInOverlay);
+    showContactsCardOverlayMobile();
+    showThreeDotsMenu();
+}
+
+function showContactsCardOverlayMobile() {
+    const contactOverlayActive = document.getElementById('contacts_side_overlay');
+    const contactsRightSection = document.getElementById('contacts_right_section');
+    const contactsLeftSection = document.getElementById('contacts-sidebar-container');
+    const displayResolution = window.innerWidth;
+
+    if (!contactOverlayActive) return;
+    const isActive = contactOverlayActive.classList.contains('active-side-overlay');
+
+    ifElseRuleCardMobile(displayResolution, isActive, contactsRightSection, contactsLeftSection);
+}
+
+function ifElseRuleCardMobile(displayResolution, isActive, contactsRightSection, contactsLeftSection) {
+    if (displayResolution < 1400) {
+        if (isActive) {
+            contactsRightSection.style.display = 'block';
+            contactsLeftSection.style.display = 'none';
+        } else {
+            contactsRightSection.style.display = 'none';
+            contactsLeftSection.style.display = 'block';
+        }
+    }
+    else {
+        contactsRightSection.style.display = 'flex';
+        contactsLeftSection.style.display = 'block';
+    }
+}
+
+function showThreeDotsMenu() {
+    const addContactButton = document.getElementById('add-new-contact-btn-mobile-version');
+    const threeDotsMenu = document.getElementById('edit-delete-contact-button');
+    const contactOverlayActive = document.getElementById('contacts_side_overlay');
+    
+    if (!contactOverlayActive.classList.contains('.contacts-overlay-container.active-side-overlay')) {
+        addContactButton.style.display = 'none';
+        threeDotsMenu.style.display = 'block';
+    }
+}
+
+function showEditContactDropsdownMobile() {
+    const dropdown = document.getElementById("delete-edit-dropdown-contacts");
+    if(dropdown.classList.contains("display-none")){
+        dropdown.classList.remove("display-none");
+    }
+}
+
+function closeEditContactDropsdownMobile() {
+    const dropdown = document.getElementById("delete-edit-dropdown-contacts");
+    if(!dropdown.classList.contains("display-none")){
+        dropdown.classList.add("display-none");
+    }
+}
+
+function handleActiveCard(contactId) {
+    const contactCard = document.getElementById(`contact_card_${contactId}`);
+    contactCard.classList.remove('contact-card-activated');
+}
+
+function flyInOverlay() {
+    const overlay = document.getElementById('contacts_side_overlay');
+    if (activeCard) {
+        overlay.classList.add('active-side-overlay');
+        overlay.classList.remove('hide-side-overlay');
+    } else {
+        removeSideOverlay();
+    }
+}
+
+function removeSideOverlay() {
+    const overlay = document.getElementById('contacts_side_overlay');
+    if (!overlay) return;
+    overlay.classList.remove('active-side-overlay');
+    requestAnimationFrame(() =>
+        overlay.classList.add('hide-side-overlay')
+    );
+}
+
+function toggleContactCardColor(contactId) {
+    const contactCard = document.getElementById(`contact_card_${contactId}`);
+    if (activeCard && activeCard !== contactCard) {
+        activeCard.classList.remove('contact-card-activated');
+    }
+    const isNowActive = contactCard.classList.toggle('contact-card-activated');
+    activeCard = isNowActive ? contactCard : null;
+}
+
+function openAddNewContactOverlay() {
+    const main = document.getElementById('main_contacts');
+    const containerGreyBackground = document.getElementById('contacts-sidebar-container');
+    const addContactButton = document.getElementById('add-new-contact-btn-mobile-version');
+    if (!openedAddNewContactOverlay) {
+        main.innerHTML += getAddContactOverlay();
+        openedAddNewContactOverlay = true;
+        containerGreyBackground.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+        addContactButton.style.display = 'none';
+    }
+}
+
+function removeAddNewContactOverlay() {
+    const overlay = document.getElementById('add_contact_overlay');
+    const addContactButton = document.getElementById('add-new-contact-btn-mobile-version');
+    if (overlay) {
+        overlay.remove();
+        openedAddNewContactOverlay = false;
+        addContactButton.style.display = 'block';
+    }
+}
+
+function openEditContactOverlay(contactId) {
+    const main = document.getElementById('main_contacts');
+    const contact = allContacts.find(c => c.id === contactId);
+    if (!contact) {
+        console.warn(`Kontakt mit ID ${contactId} nicht gefunden.`);
+        return;
+    }
+    if (!openedEditContactsOverlay) {
+        main.innerHTML += getEditContactOverlay(contact);
+        openedEditContactsOverlay = true;
+    }
+}
+
+function removeEditContactOverlay() {
+    if (openedEditContactsOverlay) {
+        const editContactOverlay = document.getElementById('edit_contact_overlay');
+        editContactOverlay.remove();
+        openedEditContactsOverlay = false;
+    }
+}
+
+function handleContactClick(contact) {
+    openContactsSideCardOverlay(contact);
+    toggleContactCardColor(contact);
+}
+
+function getContactById(contactId) {
+    return allContacts[contactId];
+}
+
+function getRandomColor() {
+    const hue = Math.floor(Math.random() * 360);
+    const saturation = 100;
+    const lightness = 50;
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+}
+
+function loadColorMap() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+}
+
+function saveColorMap(map) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+}
+
+function getColorForContact(id) {
+    const map = loadColorMap();
+    if (!map[id]) {
+        map[id] = getRandomColor();
+        saveColorMap(map);
+    }
+    return map[id];
+}

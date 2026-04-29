@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board | Join</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Beiruti:wght@200..900&family=Bubblegum+Sans&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/header_sidebar.css">
+    <link rel="stylesheet" href="./css/board.css">
+    <link rel="stylesheet" href="./css/add_task.css">
+    <link rel="icon" href="./assets/img/join-logo-white.svg" type="image/svg+xml">
+</head>
+
+<body onload="loadHTML(), loadAllTasksFromFirebase(), loadDataBoard(), initBigTaskInfoOverlay()">
+    <div id="index_html"></div>
+
+    <main id="main-container-board">
+        <div class="header-container-board">
+
+            <div class="header-main-container">
+                <div class="header-content-board">
+                    <h3 class="board-headline-board">Board</h3>
+                    <svg onclick="openOverlay()" class="responsive-btn" width="40" height="40" viewBox="0 0 40 40" fill="#2A3647" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="currentColor"/>
+                        <path d="M20 10V30" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M30 20L10.0005 20.138" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="find-task-add-task-container">
+
+                        <div class="inputfield-task">
+                            <div class="inputfield-task-content">
+                                <input type="text" placeholder="Find task" class="title-findtask"
+                                    id="title-findtask-inputfield" onkeyup="searchTask()">
+                                <div class="search-button-container">
+                                    <div class="line-infind-task-field"></div>
+                                    <div class="search-icon-content"></div>
+                                    <img class="search-button" src="./assets/icons/search.png" alt="search-icon">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="add-task-box" onclick="openOverlay('toDo')">
+                            <p>Add Task</p>
+                            <img src="./assets/icons/add.svg" alt="add-icon">
+                        </button>
+
+                        <div id="overlay" class="overlay-hidden">
+                            <div id="content-add-task-overlay" class="overlay-content"
+                                onclick="event.stopPropagation()">
+                                <h2>Neues Task</h2>
+                                <p>Formular oder Inhalt hier</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="todos-bar-container">
+                    <div class="todo-container">
+                        <div id="todo-content" class="todo-content">
+
+                            <div class="todo-box">
+                                <p class="to-do-headline-board">To do</p>
+                                <button onclick="openOverlay('toDo')" class="add-button">
+                                    <img class="add-button-img" src="./assets/icons/plus button mobile.svg" alt="Plus" />
+                                </button>
+
+                            </div>
+
+                            <div ondrop="moveTo('toDo')" ondragover="allowDrop(event)" class="todo-content-task" id="todo-content-task"></div>
+                        </div>
+
+
+                        <div class="add-button-container">
+
+                            <div id="overlay-todo" class="overlay-hidden" onclick="event.stopPropagation()">
+                                <div id="content-add-task-overlay-todo"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="todo-container-content-mobile-version">
+                        <div class="todo-container-content-mobile-version-task"
+                            id="todo-container-content-mobile-version-task">
+                        </div>
+                    </div>
+
+
+                    <div class="inprogress-container">
+                        <div id="inprogress-content" class="inprogress-content">
+                            <div class="inprogress-box">
+                                <p class="in-progress-headline-board">In progress</p>
+                                <button onclick="openOverlay('inProgress')" class="add-button">
+                                    <img class="add-button-img" src="./assets/icons/plus button mobile.svg" alt="Plus" />
+                                </button>
+                            </div>
+
+
+                            <div ondrop="moveTo('inProgress')" ondragover="allowDrop(event)"
+                                class="inprogress-content-task" id="inprogress-content-task"></div>
+                        </div>
+
+
+                        <div class="add-button-container">
+
+                            <div id="overlay-in-progress" class="overlay-hidden" onclick="event.stopPropagation()">
+                                <div id="content-add-task-overlay-in-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inprogress-container-content-mobile-version">
+                        <div class="inprogress-container-content-mobile-version-task"
+                            id="inprogress-container-content-mobile-version-task">
+                        </div>
+                    </div>
+
+
+                    <div class="await-feedback-task-container">
+                        <div id="await-feedback-content" class="await-feedback-content">
+                            <div class="await-feedback-box">
+                                <p class="await-feedback-headline-board">Await feedback</p>
+                                <button onclick="openOverlay('awaitFeedback')" class="add-button">
+                                    <img class="add-button-img" src="./assets/icons/plus button mobile.svg" alt="Plus" />
+                                </button>
+                            </div>
+                            <div ondrop="moveTo('awaitFeedback')" ondragover="allowDrop(event)"
+                                class="await-feedback-content-task" id="await-feedback-content-task"></div>
+                        </div>
+                        <div class="add-button-container">
+
+                            <div id="overlay-await-feedback" class="overlay-hidden" onclick="event.stopPropagation()">
+
+                                <div id="content-add-task-overlay-await-feedback"></div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="await-feedback-container-content-mobile-version">
+                        <div class="await-feedback-container-content-mobile-version-task"
+                            id="await-feedback-container-content-mobile-version-task">
+                        </div>
+                    </div>
+
+                    <div class="done-task-container">
+                        <div id="done-content" class="done-content">
+                            <div class="done-box">
+                                <p class="done-headline-board">Done</p>
+                                <button onclick="openOverlay('done')" class="add-button">
+                                    <img class="add-button-img" src="./assets/icons/plus button mobile.svg" alt="Plus" />
+                                </button>
+                            </div>
+                            <div ondrop="moveTo('done')" ondragover="allowDrop(event)" class="done-content-task" id="done-content-task"></div>
+                        </div>
+
+                        <div class="add-button-container">
+
+
+                            <div class="done-container-content-mobile-version"
+                                id="done-container-content-mobile-version">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div id="task-big-container-absolute" class="task-big-container-absolute display-none">
+                    <div id="task-big-container" class="task-big-container display-none"></div>
+                </div>
+
+    </main>
+
+    <script src="./js/script.js"></script>
+    <script src="./js/add_task_board.js"></script>
+    <script src="./js/add_task.js"></script>
+    <script src="./js/templatetask.js"></script>
+    <script src="./js/summary.js"></script>
+    <script src="./js/load_html.js"></script>
+    <script src="./js/firebase.js"></script>
+    <script src="./js/signup.js"></script>
+    <script src="./js/contacts_data.js"></script>
+</body>
+
+
+</html>
